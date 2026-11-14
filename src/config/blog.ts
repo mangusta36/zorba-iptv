@@ -75,6 +75,7 @@ export type BlogArticle = {
   };
   sections: BlogSection[];
   faq: BlogFaq[];
+  includeFaqSchema?: boolean;
   sources: BlogSource[];
   related: string[];
   publishedAt: string;

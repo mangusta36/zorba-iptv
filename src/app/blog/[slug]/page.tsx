@@ -209,13 +209,14 @@ function Block({ block }: { block: BlogBlock }) {
 
 function RichPart({ part }: { part: RichTextPart }) {
   if (typeof part === "string") return part;
-  const isExternal = part.href.startsWith("http");
+  const isSameSiteAbsolute = part.href.startsWith(`${siteConfig.brand.domain}/`);
+  const isExternal = part.href.startsWith("http") && !isSameSiteAbsolute;
   if (isExternal) return <a href={part.href} rel="noopener noreferrer" target="_blank">{part.label}</a>;
   return <Link href={part.href}>{part.label}</Link>;
 }
 
 function buildJsonLd(article: BlogArticle, url: string, origin: string) {
-  return [
+  const schemas: Record<string, unknown>[] = [
     {
       "@context": "https://schema.org",
       "@type": "BlogPosting",
@@ -241,8 +242,11 @@ function buildJsonLd(article: BlogArticle, url: string, origin: string) {
         { "@type": "ListItem", position: 2, name: "Blog", item: `${origin}/blog` },
         { "@type": "ListItem", position: 3, name: article.title, item: url }
       ]
-    },
-    {
+    }
+  ];
+
+  if (article.includeFaqSchema !== false) {
+    schemas.push({
       "@context": "https://schema.org",
       "@type": "FAQPage",
       mainEntity: article.faq.map((item) => ({
@@ -253,8 +257,10 @@ function buildJsonLd(article: BlogArticle, url: string, origin: string) {
           text: item.answer
         }
       }))
-    }
-  ];
+    });
+  }
+
+  return schemas;
 }
 
 function formatDate(value: string) {
