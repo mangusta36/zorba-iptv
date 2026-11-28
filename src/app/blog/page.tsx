@@ -27,7 +27,7 @@ export default function BlogPage() {
           {blogPosts.map((post) => (
             <article className="blog-card surface" key={post.slug}>
               <Link href={`/blog/${post.slug}`} aria-label={post.title} className="blog-card-image">
-                <Image src={post.image} alt={post.imageAlt} width={1200} height={630} sizes="(max-width: 767px) 100vw, 33vw" />
+                <Image src={post.image} alt={post.imageAlt} width={1200} height={630} unoptimized sizes="(max-width: 767px) 100vw, 33vw" />
               </Link>
               <div className="blog-card-body">
                 <p className="blog-meta">{post.category} · {formatDate(post.publishedAt)} · {post.readingTime} min read</p>

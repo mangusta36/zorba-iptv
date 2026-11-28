@@ -82,6 +82,7 @@ export default async function BlogPostPage({ params }: Props) {
             alt={article.images.hero.alt}
             width={article.images.hero.width}
             height={article.images.hero.height}
+            unoptimized
             priority
             sizes="(max-width: 767px) 100vw, 1200px"
             className="article-hero-image"
@@ -117,6 +118,7 @@ export default async function BlogPostPage({ params }: Props) {
                       alt={getInlineImage(article, index)!.alt}
                       width={getInlineImage(article, index)!.width}
                       height={getInlineImage(article, index)!.height}
+                      unoptimized
                       loading="lazy"
                       sizes="(max-width: 767px) 100vw, 800px"
                       className="article-inline-image"
@@ -137,6 +139,7 @@ export default async function BlogPostPage({ params }: Props) {
                     alt={article.images.faq.alt}
                     width={article.images.faq.width}
                     height={article.images.faq.height}
+                    unoptimized
                     loading="lazy"
                     sizes="(max-width: 767px) 100vw, 800px"
                     className="article-inline-image"
