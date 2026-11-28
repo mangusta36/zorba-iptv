@@ -1,4 +1,5 @@
 import articles from "./blog-data.json";
+import { sportsArticles } from "./sports-articles";
 
 export type BlogImage = {
   src: string;
@@ -72,6 +73,7 @@ export type BlogArticle = {
   images: {
     hero: BlogImage;
     inline: BlogImage[];
+    faq?: BlogImage;
   };
   sections: BlogSection[];
   faq: BlogFaq[];
@@ -85,7 +87,9 @@ export type BlogArticle = {
   readingTime: number;
 };
 
-export const blogArticles = articles as BlogArticle[];
+const existingArticles = articles as BlogArticle[];
+
+export const blogArticles: BlogArticle[] = [...existingArticles, ...sportsArticles];
 
 export const blogPosts = [...blogArticles]
   .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime())

@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const url = `${origin}/blog/${article.slug}`;
 
   return {
-    title: article.seoTitle,
+    title: { absolute: article.seoTitle },
     description: article.description,
     alternates: { canonical: url },
     openGraph: {
@@ -105,6 +105,8 @@ export default async function BlogPostPage({ params }: Props) {
               {article.intro.map((block, index) => <Block block={block} key={index} />)}
             </div>
 
+            <SeasonalSportsLinks slug={article.slug} />
+
             {article.sections.map((section, index) => (
               <section id={section.id} key={section.id}>
                 <h2>{section.title}</h2>
@@ -128,6 +130,20 @@ export default async function BlogPostPage({ params }: Props) {
 
             <section id="faq" className="article-faq">
               <h2>FAQ</h2>
+              {article.images.faq ? (
+                <figure className="article-inline-figure">
+                  <Image
+                    src={article.images.faq.src}
+                    alt={article.images.faq.alt}
+                    width={article.images.faq.width}
+                    height={article.images.faq.height}
+                    loading="lazy"
+                    sizes="(max-width: 767px) 100vw, 800px"
+                    className="article-inline-image"
+                  />
+                  {article.images.faq.caption ? <figcaption>{article.images.faq.caption}</figcaption> : null}
+                </figure>
+              ) : null}
               {article.faq.map((item) => (
                 <div key={item.question}>
                   <h3>{item.question}</h3>
@@ -215,6 +231,20 @@ function RichPart({ part }: { part: RichTextPart }) {
   return <Link href={part.href}>{part.label}</Link>;
 }
 
+function SeasonalSportsLinks({ slug }: { slug: string }) {
+  const updates: Record<string, React.ReactNode> = {
+    "how-to-watch-mlb-playoffs-2026": <>Planning the next US postseason window? See the verified <Link href="/blog/college-football-playoff-2026-schedule-how-to-watch">2026–27 College Football Playoff schedule and TV guide</Link>.</>,
+    "how-to-watch-world-series-2026": <>For the December-to-January sports calendar, continue with the <Link href="/blog/college-football-playoff-2026-schedule-how-to-watch">College Football Playoff bracket, bowls and viewing guide</Link>.</>,
+    "how-to-watch-nba-games-2026-27": <>Two seasonal dates to add: the <Link href="/blog/college-football-playoff-2026-schedule-how-to-watch">2026–27 CFP schedule</Link> and the <Link href="/blog/nhl-winter-classic-2027-schedule-how-to-watch">Colorado–Utah Winter Classic guide</Link>.</>,
+    "how-to-install-iptv-on-firestick-2026": <>Using Fire TV for official sports apps? Prepare it with the <Link href="/blog/nhl-winter-classic-2027-schedule-how-to-watch">2027 NHL Winter Classic viewing guide</Link>.</>,
+    "best-iptv-apps-smart-tv-2026": <>For a current event-specific test, follow the official-app steps in the <Link href="/blog/nhl-winter-classic-2027-schedule-how-to-watch">2027 NHL Winter Classic schedule and viewing guide</Link>.</>,
+    "how-to-fix-iptv-buffering-freezing": <>Put these diagnostics into a live-sports workflow with the <Link href="/blog/nhl-winter-classic-2027-schedule-how-to-watch">Winter Classic streaming preparation guide</Link>.</>
+  };
+  const update = updates[slug];
+  if (!update) return null;
+  return <aside className="article-callout note"><strong>Seasonal sports update</strong><p>{update}</p></aside>;
+}
+
 function buildJsonLd(article: BlogArticle, url: string, origin: string) {
   const schemas: Record<string, unknown>[] = [
     {
@@ -232,7 +262,8 @@ function buildJsonLd(article: BlogArticle, url: string, origin: string) {
         url: origin
       },
       mainEntityOfPage: url,
-      image: `${origin}${article.images.hero.src}`
+      image: `${origin}${article.images.hero.src}`,
+      inLanguage: "en-US"
     },
     {
       "@context": "https://schema.org",
